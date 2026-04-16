@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>HR KPI Dashboard</title>
+<title>HR KPI Dashboard — FY 2025</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   :root {
@@ -85,8 +85,7 @@
   .section-period{font-size:11px;color:var(--accent);background:rgba(46,134,222,0.08);border-radius:10px;padding:2px 10px;font-weight:600;}
 
   /* WEEKLY HEATMAP */
-  .heatmap{display:grid;grid-template-columns:40px repeat(12,1fr);gap:3px;font-size:10px;}
-  .heatmap-row{display:contents;}
+  .heatmap{display:grid;grid-template-columns:40px repeat(4,1fr);gap:3px;font-size:10px;}
   .hm-label{display:flex;align-items:center;color:var(--muted);font-weight:600;font-size:10px;padding-right:4px;}
   .hm-header{display:contents;}
   .hm-cell{height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:10px;transition:transform 0.1s;}
@@ -159,6 +158,54 @@
   .ind-red{background:var(--accent3);}
 
   footer{text-align:center;padding:18px;color:var(--muted);font-size:11px;}
+
+  /* ── ANALYTICS & INSIGHTS ─────────────────────────────────────── */
+  .insight-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px;}
+  .health-card{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);border-top:4px solid transparent;text-align:center;}
+  .health-card .h-icon{font-size:20px;margin-bottom:4px;}
+  .health-card .h-area{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;}
+  .health-card .h-score{font-size:22px;font-weight:800;margin:4px 0;}
+  .health-card .h-status{font-size:11px;font-weight:600;padding:2px 10px;border-radius:20px;display:inline-block;}
+  .hs-green{background:rgba(72,199,116,0.15);color:#27ae60;border-top-color:#27ae60!important;}
+  .hs-yellow{background:rgba(243,156,18,0.15);color:#d68910;border-top-color:#f39c12!important;}
+  .hs-red{background:rgba(255,107,107,0.15);color:#e74c3c;border-top-color:#ff6b6b!important;}
+
+  .insight-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:20px;}
+  .insight-block{background:var(--card);border-radius:14px;padding:20px;box-shadow:var(--shadow);}
+  .insight-block h3{font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .insight-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+  .insight-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .insight-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+  .ii-red{background:rgba(255,107,107,0.15);}
+  .ii-yellow{background:rgba(243,156,18,0.15);}
+  .ii-green{background:rgba(72,199,116,0.15);}
+  .ii-blue{background:rgba(46,134,222,0.12);}
+  .insight-text .it-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px;}
+  .insight-text .it-body{font-size:11px;color:var(--muted);line-height:1.5;}
+  .insight-text .it-stat{font-size:11px;font-weight:700;margin-top:3px;}
+
+  .correlation-box{background:var(--card);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-bottom:20px;}
+  .correlation-box h3{font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .corr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .corr-card{background:var(--bg);border-radius:10px;padding:13px 15px;border-left:3px solid var(--border);}
+  .corr-card.corr-risk{border-left-color:var(--accent3);}
+  .corr-card.corr-opportunity{border-left-color:var(--accent);}
+  .corr-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .corr-desc{font-size:11px;color:var(--muted);line-height:1.5;}
+  .corr-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;margin-top:5px;}
+  .cb-risk{background:rgba(255,107,107,0.12);color:#e74c3c;}
+  .cb-opp{background:rgba(46,134,222,0.1);color:#1a6cb8;}
+
+  .rec-table{width:100%;border-collapse:collapse;font-size:12px;}
+  .rec-table th{background:var(--bg);color:var(--muted);padding:8px 10px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;}
+  .rec-table td{padding:10px 10px;border-bottom:1px solid var(--border);vertical-align:top;}
+  .rec-table tr:last-child td{border-bottom:none;}
+  .pri-badge{display:inline-block;border-radius:4px;padding:2px 8px;font-size:10px;font-weight:700;}
+  .pri-1{background:#ffeaea;color:#e74c3c;}
+  .pri-2{background:#fff8e1;color:#d68910;}
+  .pri-3{background:#e8f5e9;color:#27ae60;}
+  .impact-bar{height:6px;background:var(--border);border-radius:10px;overflow:hidden;width:100%;margin-top:4px;}
+  .impact-fill{height:100%;border-radius:10px;}
 </style>
 </head>
 <body>
@@ -169,7 +216,7 @@
     <div class="logo-icon">📊</div>
     <div>
       <h1>HR KPI Dashboard</h1>
-      <p>People &amp; Performance Intelligence</p>
+      <p>People &amp; Performance Intelligence — FY 2025</p>
     </div>
   </div>
   <div class="header-right">
@@ -177,7 +224,7 @@
       <div class="clock-time" id="liveClock">00:00:00</div>
       <div class="clock-date" id="liveDate"></div>
     </div>
-    <div class="live-badge"><span class="live-dot"></span> Live &nbsp;|&nbsp; <span id="tzLabel"></span></div>
+    <div class="live-badge"><span class="live-dot"></span> 2025 Annual Data &nbsp;|&nbsp; <span id="tzLabel"></span></div>
   </div>
 </header>
 
@@ -185,17 +232,17 @@
 <div class="time-bar">
   <span class="time-bar-label">Period:</span>
   <div class="period-btns">
-    <button class="period-btn" onclick="setPeriod('week',this)">This Week</button>
-    <button class="period-btn active" onclick="setPeriod('month',this)">This Month</button>
-    <button class="period-btn" onclick="setPeriod('quarter',this)">This Quarter</button>
-    <button class="period-btn" onclick="setPeriod('year',this)">This Year</button>
+    <button class="period-btn" onclick="setPeriod('week',this)">Dec Wk3</button>
+    <button class="period-btn active" onclick="setPeriod('month',this)">Dec 2025</button>
+    <button class="period-btn" onclick="setPeriod('quarter',this)">Q4 2025</button>
+    <button class="period-btn" onclick="setPeriod('year',this)">FY 2025</button>
   </div>
   <select class="year-sel" id="yearSel" onchange="setYear(this.value)">
+    <option value="2023">FY 2023</option>
     <option value="2024">FY 2024</option>
-    <option value="2025">FY 2025</option>
-    <option selected value="2026">FY 2026</option>
+    <option selected value="2025">FY 2025</option>
   </select>
-  <div class="refresh-tag"><span class="refresh-dot"></span> Last refreshed: <span id="refreshTime">—</span></div>
+  <div class="refresh-tag"><span class="refresh-dot"></span> Data as of: <span id="refreshTime">Dec 2025</span></div>
 </div>
 
 <!-- TIMELINE RIBBON -->
@@ -208,155 +255,386 @@
     <div class="summary-card s1" onclick="openModal('headcount')">
       <div class="icon">👥</div>
       <div class="label">Total Headcount</div>
-      <div class="value" style="color:var(--accent)" id="kv-headcount">1,248</div>
-      <div class="change up">▲ +3.2% vs last month</div>
-      <div class="stamp" id="ks-headcount"></div>
+      <div class="value" style="color:var(--accent)">1,248</div>
+      <div class="change up">▲ +2.4% vs Nov 2025</div>
+      <div class="stamp" id="ks-headcount">As of Dec 2025</div>
     </div>
     <div class="summary-card s2" onclick="openModal('turnover')">
       <div class="icon">🔄</div>
       <div class="label">Turnover Rate</div>
-      <div class="value" style="color:var(--accent3)" id="kv-turnover">8.4%</div>
-      <div class="change down">▼ -1.1% vs last quarter</div>
-      <div class="stamp" id="ks-turnover"></div>
+      <div class="value" style="color:var(--accent3)">8.4%</div>
+      <div class="change up">▼ -1.1% vs Q3 2025</div>
+      <div class="stamp" id="ks-turnover">As of Q4 2025</div>
     </div>
     <div class="summary-card s3" onclick="openModal('recruitment')">
       <div class="icon">🎯</div>
       <div class="label">Avg Time-to-Hire</div>
-      <div class="value" style="color:var(--accent2)" id="kv-tth">24d</div>
-      <div class="change up">▲ Improved by 3 days</div>
-      <div class="stamp" id="ks-tth"></div>
+      <div class="value" style="color:var(--accent2)">24d</div>
+      <div class="change up">▲ Improved by 5 days YTD</div>
+      <div class="stamp" id="ks-tth">As of Q4 2025</div>
     </div>
     <div class="summary-card s4" onclick="openModal('training')">
       <div class="icon">📚</div>
       <div class="label">Training Completion</div>
-      <div class="value" style="color:var(--accent4)" id="kv-train">78%</div>
-      <div class="change neutral">— +5% from target</div>
-      <div class="stamp" id="ks-train"></div>
+      <div class="value" style="color:var(--accent4)">78%</div>
+      <div class="change neutral">— Target: 73% (exceeded)</div>
+      <div class="stamp" id="ks-train">As of Dec 2025</div>
     </div>
     <div class="summary-card s5" onclick="openModal('digital')">
       <div class="icon">💻</div>
       <div class="label">Digital Readiness</div>
-      <div class="value" style="color:var(--accent5)" id="kv-digital">71%</div>
-      <div class="change up">▲ +8% YTD progress</div>
-      <div class="stamp" id="ks-digital"></div>
+      <div class="value" style="color:var(--accent5)">71%</div>
+      <div class="change up">▲ +8% YTD (from 63%)</div>
+      <div class="stamp" id="ks-digital">As of Dec 2025</div>
     </div>
   </div>
 
+  <!-- ═══════════════ ANALYTICS & INSIGHTS ═══════════════ -->
+  <div class="section-title">Analytics &amp; Key Insights <span class="section-period">FY 2025</span></div>
+
+  <!-- KPI HEALTH OVERVIEW -->
+  <div class="insight-bar">
+    <div class="health-card hs-green">
+      <div class="h-icon">🔄</div>
+      <div class="h-area">Turnover</div>
+      <div class="h-score" style="color:#27ae60">8.4%</div>
+      <div class="h-status hs-green">▼ Best in Year</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">-2.4pp from Q1 2025</div>
+    </div>
+    <div class="health-card hs-green">
+      <div class="h-icon">⏱️</div>
+      <div class="h-area">Time-to-Hire</div>
+      <div class="h-score" style="color:#27ae60">24d</div>
+      <div class="h-status hs-green">▼ -5 Days YTD</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">17% faster than Jan 2025</div>
+    </div>
+    <div class="health-card hs-yellow">
+      <div class="h-icon">📚</div>
+      <div class="h-area">Training</div>
+      <div class="h-score" style="color:#d68910">78%</div>
+      <div class="h-status hs-yellow">↑ Above Target</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">Target 73% — exceeded by 5pp</div>
+    </div>
+    <div class="health-card hs-yellow">
+      <div class="h-icon">📅</div>
+      <div class="h-area">Absenteeism</div>
+      <div class="h-score" style="color:#d68910">3.2%</div>
+      <div class="h-status hs-yellow">Near Target</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">Target 3.0% — 0.2pp gap</div>
+    </div>
+    <div class="health-card hs-red">
+      <div class="h-icon">💻</div>
+      <div class="h-area">Digital Readiness</div>
+      <div class="h-score" style="color:#e74c3c">71%</div>
+      <div class="h-status hs-red">Below Target</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">Target 80% — 9pp gap remains</div>
+    </div>
+  </div>
+
+  <!-- CRITICAL · WINS · WATCH ──────────── -->
+  <div class="insight-cols">
+
+    <!-- CRITICAL ISSUES -->
+    <div class="insight-block">
+      <h3><span style="background:#ffeaea;border-radius:6px;padding:4px 8px">🚨</span> Critical Issues</h3>
+
+      <div class="insight-item">
+        <div class="insight-icon ii-red">⚠️</div>
+        <div class="insight-text">
+          <div class="it-title">IT & Tech: Double Jeopardy</div>
+          <div class="it-body">Highest turnover (14.2%) AND most open roles (12). 6.1% of IT headcount is currently unfilled, stretching the remaining team into 7.6h overtime per week.</div>
+          <div class="it-stat" style="color:#e74c3c">Risk: Cascading attrition if unaddressed</div>
+        </div>
+      </div>
+
+      <div class="insight-item">
+        <div class="insight-icon ii-red">🔥</div>
+        <div class="insight-text">
+          <div class="it-title">R&D Burnout Signal — Triple Indicator</div>
+          <div class="it-body">R&D shows all three burnout markers simultaneously: highest overtime (8.9h/wk), highest absenteeism (3.3 days/month), and lowest training completion (60%). This is not coincidence — it's a systemic overload.</div>
+          <div class="it-stat" style="color:#e74c3c">Immediate: Workload review required</div>
+        </div>
+      </div>
+
+      <div class="insight-item">
+        <div class="insight-icon ii-red">🤖</div>
+        <div class="insight-text">
+          <div class="it-title">AI & Automation Skill Gap: Critical</div>
+          <div class="it-body">Only 44% AI/automation competency vs. 80% target — the largest single skill gap (-36pp) in the entire digital readiness framework. Operations and Supply Chain are most exposed.</div>
+          <div class="it-stat" style="color:#e74c3c">Target: 80% | Current: 44% | Gap: -36pp</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY WINS -->
+    <div class="insight-block">
+      <h3><span style="background:#e8f5e9;border-radius:6px;padding:4px 8px">🏆</span> Key Wins in 2025</h3>
+
+      <div class="insight-item">
+        <div class="insight-icon ii-green">📉</div>
+        <div class="insight-text">
+          <div class="it-title">Turnover Down 22% Year-on-Year</div>
+          <div class="it-body">Annual turnover fell from 10.8% (Q1) to 8.4% (Q4) — a 2.4pp reduction and the best result in recorded history. Every quarter showed improvement, signaling sustained retention effort.</div>
+          <div class="it-stat" style="color:#27ae60">Q1: 10.8% → Q2: 10.1% → Q3: 9.5% → Q4: 8.4%</div>
+        </div>
+      </div>
+
+      <div class="insight-item">
+        <div class="insight-icon ii-green">⚡</div>
+        <div class="insight-text">
+          <div class="it-title">Recruitment Speed Improved 17%</div>
+          <div class="it-body">Time-to-hire dropped from 29 days (Q1) to 24 days (Q4) — 5 days faster. Staff and senior staff levels now consistently beat their targets, showing strong process improvement.</div>
+          <div class="it-stat" style="color:#27ae60">Staff: 17d (target 20d) | Sr. Staff: 22d (target 25d)</div>
+        </div>
+      </div>
+
+      <div class="insight-item">
+        <div class="insight-icon ii-green">📈</div>
+        <div class="insight-text">
+          <div class="it-title">Training Exceeds Target by 5pp</div>
+          <div class="it-body">Overall training completion reached 78% against a 73% target, improving every quarter (+16pp over the year). Operations and Finance lead with 87% and 84% respectively.</div>
+          <div class="it-stat" style="color:#27ae60">FY target: 73% | Achieved: 78% | +5pp above target</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WATCH ITEMS -->
+    <div class="insight-block">
+      <h3><span style="background:#fff8e1;border-radius:6px;padding:4px 8px">👁️</span> Items to Watch</h3>
+
+      <div class="insight-item">
+        <div class="insight-icon ii-yellow">👔</div>
+        <div class="insight-text">
+          <div class="it-title">Director-Level Hiring: +8 Days Over Target</div>
+          <div class="it-body">Executive hiring (48d) is 20% over target (40d) — and with 38 open roles heading into year-end, the pipeline will grow. Early engagement of executive search is needed.</div>
+          <div class="it-stat" style="color:#d68910">Target: 40d | Actual: 48d | Over by: +8d</div>
+        </div>
+      </div>
+
+      <div class="insight-item">
+        <div class="insight-icon ii-yellow">📊</div>
+        <div class="insight-text">
+          <div class="it-title">18% of Workforce Needs Performance Support</div>
+          <div class="it-body">225 employees (13% Developing + 5% Below) require structured development plans. Without intervention, this group risks increasing absenteeism and eventual attrition.</div>
+          <div class="it-stat" style="color:#d68910">≈225 employees in PIP or development review</div>
+        </div>
+      </div>
+
+      <div class="insight-item">
+        <div class="insight-icon ii-yellow">🌐</div>
+        <div class="insight-text">
+          <div class="it-title">Supply Chain Digital Readiness: 52%</div>
+          <div class="it-body">Supply Chain sits at just 52% digital readiness — 28pp below target and lowest of all departments. As operations become more digitised, this gap creates execution risk in 2025.</div>
+          <div class="it-stat" style="color:#d68910">Target: 80% | Current: 52% | Gap: -28pp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORRELATIONS & PATTERNS ──────────── -->
+  <div class="correlation-box">
+    <h3>🔗 Cross-KPI Correlations &amp; Patterns Detected</h3>
+    <div class="corr-grid">
+      <div class="corr-card corr-risk">
+        <div class="corr-title">Training ↔ Absenteeism: Inverse Relationship</div>
+        <div class="corr-desc">Departments with lower training completion consistently show higher absenteeism. R&D (60% training → 3.3d absent/mo) vs Finance (84% training → 0.9d absent/mo). Investment in learning appears to reduce unplanned absence.</div>
+        <span class="corr-badge cb-risk">Risk Pattern</span>
+      </div>
+      <div class="corr-card corr-risk">
+        <div class="corr-title">Overtime ↔ Turnover: Compounding Pressure</div>
+        <div class="corr-desc">IT (7.6h OT/wk, 14.2% turnover) and R&D (8.9h OT/wk, 9.3% turnover) both show the highest overtime AND above-average attrition. Overloading remaining staff accelerates the departure cycle.</div>
+        <span class="corr-badge cb-risk">Vicious Cycle Risk</span>
+      </div>
+      <div class="corr-card corr-opportunity">
+        <div class="corr-title">Hiring Velocity ↔ Headcount Acceleration</div>
+        <div class="corr-desc">Monthly hires increased from 28 (Jul) to 47 (Dec) — a 68% acceleration over H2 2025. This rate, if maintained, would close 38 open roles within 1 quarter assuming stable attrition.</div>
+        <span class="corr-badge cb-opp">Growth Opportunity</span>
+      </div>
+      <div class="corr-card corr-opportunity">
+        <div class="corr-title">Turnover Reduction → Headcount Stability</div>
+        <div class="corr-desc">The 2.4pp turnover reduction in 2025 translates to approximately 30 fewer departures per year (based on 1,248 headcount). At average hiring cost, this represents significant cost avoidance in 2025.</div>
+        <span class="corr-badge cb-opp">Cost Avoidance Win</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECOMMENDATIONS TABLE ──────────── -->
+  <div class="insight-block" style="margin-bottom:20px;">
+    <h3>💡 Strategic Recommendations for 2025</h3>
+    <table class="rec-table">
+      <tr><th>Priority</th><th>Area</th><th>Action</th><th>Impact</th><th>Timeline</th></tr>
+      <tr>
+        <td><span class="pri-badge pri-1">P1</span></td>
+        <td><strong>IT & Tech</strong></td>
+        <td>Launch emergency IT hiring + retention bonus programme for key engineers. Close 12 open roles within Q1.</td>
+        <td><div>Prevent cascading attrition</div><div class="impact-bar"><div class="impact-fill" style="width:95%;background:#ff6b6b"></div></div></td>
+        <td>Immediate</td>
+      </tr>
+      <tr>
+        <td><span class="pri-badge pri-1">P1</span></td>
+        <td><strong>R&D</strong></td>
+        <td>Conduct workload audit and redistribute projects. Cap overtime at 6h/wk. Assign HR business partner for wellbeing check-ins.</td>
+        <td><div>Prevent burnout &amp; attrition spike</div><div class="impact-bar"><div class="impact-fill" style="width:90%;background:#ff6b6b"></div></div></td>
+        <td>This month</td>
+      </tr>
+      <tr>
+        <td><span class="pri-badge pri-1">P1</span></td>
+        <td><strong>Digital</strong></td>
+        <td>Launch company-wide AI &amp; automation upskilling programme. Prioritise Operations and Supply Chain (52–61% readiness). Target: close -36pp AI gap within 2 quarters.</td>
+        <td><div>Critical for transformation</div><div class="impact-bar"><div class="impact-fill" style="width:88%;background:#ff6b6b"></div></div></td>
+        <td>Q1 2025</td>
+      </tr>
+      <tr>
+        <td><span class="pri-badge pri-2">P2</span></td>
+        <td><strong>Recruitment</strong></td>
+        <td>Engage executive search firm for Director/VP roles. Set SLA of 40 days. Current 48d average is 20% over target.</td>
+        <td><div>Reduce senior vacancy costs</div><div class="impact-bar"><div class="impact-fill" style="width:70%;background:#f39c12"></div></div></td>
+        <td>Q1 2025</td>
+      </tr>
+      <tr>
+        <td><span class="pri-badge pri-2">P2</span></td>
+        <td><strong>Performance</strong></td>
+        <td>Develop structured development plans for 225 employees in Developing/Below bands. Partner with Training team on targeted learning paths.</td>
+        <td><div>Reduce PIP exits &amp; improve productivity</div><div class="impact-bar"><div class="impact-fill" style="width:65%;background:#f39c12"></div></div></td>
+        <td>Q1–Q2 2025</td>
+      </tr>
+      <tr>
+        <td><span class="pri-badge pri-3">P3</span></td>
+        <td><strong>Leave</strong></td>
+        <td>Implement leave utilisation alerts for employees with &gt;10 days remaining. Prevent year-end forfeitures and reduce Dec leave spikes.</td>
+        <td><div>Improve scheduling predictability</div><div class="impact-bar"><div class="impact-fill" style="width:45%;background:#48c774"></div></div></td>
+        <td>Q2 2025</td>
+      </tr>
+    </table>
+  </div>
+
   <!-- HEADCOUNT & TURNOVER -->
-  <div class="section-title">Headcount &amp; Turnover <span class="section-period" id="sp-headcount">Apr 2026</span></div>
+  <div class="section-title">Headcount &amp; Turnover <span class="section-period" id="sp-headcount">Dec 2025</span></div>
   <div class="grid">
     <div class="card" onclick="openModal('headcount')">
       <div class="card-header">
         <div class="card-title"><span class="dot" style="background:var(--accent)"></span> Headcount by Department</div>
-        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-1"></span></div>
+        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-1">Dec 2025</span></div>
       </div>
       <div class="chart-wrap"><canvas id="headcountChart" height="200"></canvas></div>
     </div>
     <div class="card" onclick="openModal('turnover')">
       <div class="card-header">
-        <div class="card-title"><span class="dot" style="background:var(--accent3)"></span> Turnover Trend (12 Months)</div>
-        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-2"></span></div>
+        <div class="card-title"><span class="dot" style="background:var(--accent3)"></span> Turnover Trend — FY 2025</div>
+        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-2">Dec 2025</span></div>
       </div>
       <div class="q-row">
-        <div class="q-badge q1">Q2 '25<span class="q-label">May–Jul</span></div>
-        <div class="q-badge q2">Q3 '25<span class="q-label">Aug–Oct</span></div>
-        <div class="q-badge q3">Q4 '25<span class="q-label">Nov–Jan</span></div>
-        <div class="q-badge q4">Q1 '26<span class="q-label">Feb–Apr</span></div>
+        <div class="q-badge q1">Q1 '25<span class="q-label">Jan–Mar</span></div>
+        <div class="q-badge q2">Q2 '25<span class="q-label">Apr–Jun</span></div>
+        <div class="q-badge q3">Q3 '25<span class="q-label">Jul–Sep</span></div>
+        <div class="q-badge q4">Q4 '25<span class="q-label">Oct–Dec</span></div>
       </div>
       <div class="chart-wrap"><canvas id="turnoverChart" height="180"></canvas></div>
     </div>
   </div>
 
   <!-- RECRUITMENT -->
-  <div class="section-title">Recruitment &amp; Time-to-Hire <span class="section-period" id="sp-recruit">Apr 2026</span></div>
+  <div class="section-title">Recruitment &amp; Time-to-Hire <span class="section-period" id="sp-recruit">Dec 2025</span></div>
   <div class="grid">
     <div class="card" onclick="openModal('recruitment')">
       <div class="card-header">
-        <div class="card-title"><span class="dot" style="background:var(--accent2)"></span> Recruitment Pipeline</div>
-        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-3"></span></div>
+        <div class="card-title"><span class="dot" style="background:var(--accent2)"></span> Recruitment Pipeline — Dec 2025</div>
+        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-3">Dec 2025</span></div>
       </div>
       <div class="chart-wrap"><canvas id="pipelineChart" height="200"></canvas></div>
     </div>
     <div class="card" onclick="openModal('timetohire')">
       <div class="card-header">
-        <div class="card-title"><span class="dot" style="background:var(--accent4)"></span> Monthly Time-to-Hire Trend</div>
-        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-4"></span></div>
+        <div class="card-title"><span class="dot" style="background:var(--accent4)"></span> Monthly Time-to-Hire — FY 2025</div>
+        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-4">Dec 2025</span></div>
       </div>
       <div class="q-row">
-        <div class="q-badge q1">Q2 '25<span class="q-label">May–Jul</span></div>
-        <div class="q-badge q2">Q3 '25<span class="q-label">Aug–Oct</span></div>
-        <div class="q-badge q3">Q4 '25<span class="q-label">Nov–Jan</span></div>
-        <div class="q-badge q4">Q1 '26<span class="q-label">Feb–Apr</span></div>
+        <div class="q-badge q1">Q1 '25<span class="q-label">Jan–Mar</span></div>
+        <div class="q-badge q2">Q2 '25<span class="q-label">Apr–Jun</span></div>
+        <div class="q-badge q3">Q3 '25<span class="q-label">Jul–Sep</span></div>
+        <div class="q-badge q4">Q4 '25<span class="q-label">Oct–Dec</span></div>
       </div>
       <div class="chart-wrap"><canvas id="tthChart" height="180"></canvas></div>
     </div>
   </div>
 
   <!-- PERFORMANCE & TRAINING -->
-  <div class="section-title">Performance &amp; Training <span class="section-period" id="sp-perf">Apr 2026</span></div>
+  <div class="section-title">Performance &amp; Training <span class="section-period" id="sp-perf">FY 2025</span></div>
   <div class="grid">
     <div class="card" onclick="openModal('performance')">
       <div class="card-header">
         <div class="card-title"><span class="dot" style="background:var(--accent5)"></span> Performance Rating Distribution</div>
-        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-5"></span></div>
+        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-5">Annual 2025</span></div>
       </div>
       <div class="chart-wrap"><canvas id="perfChart" height="200"></canvas></div>
     </div>
     <div class="card" onclick="openModal('training')">
       <div class="card-header">
         <div class="card-title"><span class="dot" style="background:var(--accent4)"></span> Training Completion by Dept</div>
-        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-6"></span></div>
+        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-6">Dec 2025</span></div>
       </div>
       <div class="chart-wrap"><canvas id="trainingChart" height="200"></canvas></div>
     </div>
   </div>
 
   <!-- ATTENDANCE & LEAVE -->
-  <div class="section-title">Attendance &amp; Leave <span class="section-period" id="sp-attend">Apr 2026</span></div>
+  <div class="section-title">Attendance &amp; Leave <span class="section-period" id="sp-attend">Dec 2025</span></div>
   <div class="grid">
     <div class="card" onclick="openModal('attendance')">
       <div class="card-header">
-        <div class="card-title"><span class="dot" style="background:var(--accent3)"></span> Absenteeism Rate (Monthly)</div>
-        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-7"></span></div>
+        <div class="card-title"><span class="dot" style="background:var(--accent3)"></span> Absenteeism Rate — FY 2025</div>
+        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-7">Dec 2025</span></div>
       </div>
       <div class="q-row">
-        <div class="q-badge q1">Q2 '25<span class="q-label">May–Jul</span></div>
-        <div class="q-badge q2">Q3 '25<span class="q-label">Aug–Oct</span></div>
-        <div class="q-badge q3">Q4 '25<span class="q-label">Nov–Jan</span></div>
-        <div class="q-badge q4">Q1 '26<span class="q-label">Feb–Apr</span></div>
+        <div class="q-badge q1">Q1 '25<span class="q-label">Jan–Mar</span></div>
+        <div class="q-badge q2">Q2 '25<span class="q-label">Apr–Jun</span></div>
+        <div class="q-badge q3">Q3 '25<span class="q-label">Jul–Sep</span></div>
+        <div class="q-badge q4">Q4 '25<span class="q-label">Oct–Dec</span></div>
       </div>
       <div class="chart-wrap"><canvas id="absentChart" height="175"></canvas></div>
     </div>
     <div class="card" onclick="openModal('leave')">
       <div class="card-header">
         <div class="card-title"><span class="dot" style="background:var(--accent2)"></span> Weekly Attendance Heatmap</div>
-        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-8"></span></div>
+        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-8">Dec 2025</span></div>
       </div>
-      <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Attendance rate % by day of week × week of month (Apr 2026)</p>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Attendance rate % by day of week × week of month (Dec 2025)</p>
       <div id="heatmapGrid"></div>
     </div>
   </div>
 
+  <!-- DEPARTMENT HEALTH MATRIX -->
+  <div class="section-title">Department Health Matrix — Cross-KPI View <span class="section-period">FY 2025</span></div>
+  <div class="grid">
+    <div class="card span2" onclick="openModal('headcount')" style="cursor:default;">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--accent)"></span> Composite Department Health Score (Attendance · Training · Turnover · Digital Readiness)</div>
+        <span class="card-stamp">FY 2025 Annual</span>
+      </div>
+      <div class="chart-wrap"><canvas id="healthChart" height="100"></canvas></div>
+    </div>
+  </div>
+
   <!-- DIGITAL TRANSFORMATION -->
-  <div class="section-title">Digital Transformation — Employee Digital Readiness <span class="section-period" id="sp-digital">Apr 2026</span></div>
+  <div class="section-title">Digital Transformation — Employee Digital Readiness <span class="section-period" id="sp-digital">FY 2025</span></div>
   <div class="grid">
     <div class="card" onclick="openModal('digital')">
       <div class="card-header">
         <div class="card-title"><span class="dot" style="background:var(--accent5)"></span> Digital Readiness Score by Dept</div>
-        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-9"></span></div>
+        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-9">Dec 2025</span></div>
       </div>
       <div class="chart-wrap"><canvas id="digitalChart" height="200"></canvas></div>
     </div>
     <div class="card" onclick="openModal('digital')">
       <div class="card-header">
-        <div class="card-title"><span class="dot" style="background:var(--accent)"></span> Readiness Progress — Monthly 2026</div>
-        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-10"></span></div>
+        <div class="card-title"><span class="dot" style="background:var(--accent)"></span> Readiness Progress — FY 2025</div>
+        <div class="card-meta"><span class="click-hint">Click for details</span><span class="card-stamp" id="cs-10">Dec 2025</span></div>
       </div>
       <div class="q-row">
-        <div class="q-badge q1">Jan<span class="q-label">55%</span></div>
-        <div class="q-badge q2">Feb<span class="q-label">57%</span></div>
-        <div class="q-badge q3">Mar<span class="q-label">60%</span></div>
-        <div class="q-badge q4">Apr<span class="q-label">63%</span></div>
+        <div class="q-badge q1">Q1<span class="q-label">64%</span></div>
+        <div class="q-badge q2">Q2<span class="q-label">66%</span></div>
+        <div class="q-badge q3">Q3<span class="q-label">69%</span></div>
+        <div class="q-badge q4">Q4<span class="q-label">71%</span></div>
       </div>
       <div class="chart-wrap"><canvas id="digitalTrendChart" height="175"></canvas></div>
     </div>
@@ -364,7 +642,7 @@
 
 </main>
 
-<footer>HR KPI Dashboard &nbsp;|&nbsp; Data as of April 2026 &nbsp;|&nbsp; Click any chart or card to explore details &nbsp;|&nbsp; Powered by HR Analytics</footer>
+<footer>HR KPI Dashboard &nbsp;|&nbsp; Full Year 2025 Annual Report &nbsp;|&nbsp; Click any chart or card to explore details &nbsp;|&nbsp; Powered by HR Analytics</footer>
 
 <!-- ============================================================ MODALS ============================================================ -->
 
@@ -372,24 +650,24 @@
 <div class="modal-overlay" id="modal-headcount">
   <div class="modal">
     <div class="modal-header">
-      <div><h2>👥 Headcount Details</h2><div class="subtitle">Department breakdown, employment type, and monthly movement — as of <span id="mhd-date"></span></div></div>
+      <div><h2>👥 Headcount Details</h2><div class="subtitle">Department breakdown, employment type, and monthly movement — FY 2025</div></div>
       <button class="modal-close" onclick="closeModal('headcount')">✕</button>
     </div>
     <div class="modal-body">
       <div class="detail-stats">
-        <div class="detail-stat"><div class="dval">1,248</div><div class="dlbl">Total Employees</div></div>
-        <div class="detail-stat"><div class="dval">47</div><div class="dlbl">New Hires (Apr)</div></div>
-        <div class="detail-stat"><div class="dval">18</div><div class="dlbl">Departures (Apr)</div></div>
+        <div class="detail-stat"><div class="dval">1,248</div><div class="dlbl">Total Employees (Dec)</div></div>
+        <div class="detail-stat"><div class="dval">47</div><div class="dlbl">New Hires (Dec)</div></div>
+        <div class="detail-stat"><div class="dval">18</div><div class="dlbl">Departures (Dec)</div></div>
         <div class="detail-stat"><div class="dval">62%</div><div class="dlbl">Female Ratio</div></div>
       </div>
-      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Monthly Headcount Movement (2026)</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Monthly Headcount Movement — H2 2025</p>
       <div class="modal-timeline">
-        <div class="mt-item"><div class="mt-period">Jan</div><div class="mt-val">1,189</div><div class="mt-chg neutral">Baseline</div></div>
-        <div class="mt-item"><div class="mt-period">Feb</div><div class="mt-val">1,201</div><div class="mt-chg up">+12</div></div>
-        <div class="mt-item"><div class="mt-period">Mar</div><div class="mt-val">1,219</div><div class="mt-chg up">+18</div></div>
-        <div class="mt-item highlight"><div class="mt-period">Apr ◀ Now</div><div class="mt-val">1,248</div><div class="mt-chg up">+29</div></div>
-        <div class="mt-item"><div class="mt-period">May</div><div class="mt-val">—</div><div class="mt-chg neutral">Forecast</div></div>
-        <div class="mt-item"><div class="mt-period">Jun</div><div class="mt-val">—</div><div class="mt-chg neutral">Forecast</div></div>
+        <div class="mt-item"><div class="mt-period">Jul 2025</div><div class="mt-val">1,158</div><div class="mt-chg neutral">H2 Start</div></div>
+        <div class="mt-item"><div class="mt-period">Aug 2025</div><div class="mt-val">1,172</div><div class="mt-chg up">+14</div></div>
+        <div class="mt-item"><div class="mt-period">Sep 2025</div><div class="mt-val">1,183</div><div class="mt-chg up">+11</div></div>
+        <div class="mt-item"><div class="mt-period">Oct 2025</div><div class="mt-val">1,199</div><div class="mt-chg up">+16</div></div>
+        <div class="mt-item"><div class="mt-period">Nov 2025</div><div class="mt-val">1,219</div><div class="mt-chg up">+20</div></div>
+        <div class="mt-item highlight"><div class="mt-period">Dec 2025 ◀</div><div class="mt-val">1,248</div><div class="mt-chg up">+29</div></div>
       </div>
       <table class="mini-table">
         <tr><th>Department</th><th>Headcount</th><th>New Hires</th><th>Open Roles</th><th>Status</th></tr>
@@ -413,22 +691,22 @@
 <div class="modal-overlay" id="modal-turnover">
   <div class="modal">
     <div class="modal-header">
-      <div><h2>🔄 Turnover & Attrition Details</h2><div class="subtitle">Quarterly trends, reasons, and department risk — as of <span id="mtu-date"></span></div></div>
+      <div><h2>🔄 Turnover & Attrition Details</h2><div class="subtitle">Quarterly trends, reasons, and department risk — FY 2025</div></div>
       <button class="modal-close" onclick="closeModal('turnover')">✕</button>
     </div>
     <div class="modal-body">
       <div class="detail-stats">
-        <div class="detail-stat"><div class="dval">8.4%</div><div class="dlbl">Annual Turnover</div></div>
+        <div class="detail-stat"><div class="dval">8.4%</div><div class="dlbl">Annual Turnover 2025</div></div>
         <div class="detail-stat"><div class="dval">5.1%</div><div class="dlbl">Voluntary Rate</div></div>
         <div class="detail-stat"><div class="dval">3.3%</div><div class="dlbl">Involuntary Rate</div></div>
         <div class="detail-stat"><div class="dval">2.4yr</div><div class="dlbl">Avg Tenure</div></div>
       </div>
-      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Quarterly Turnover Rate</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Quarterly Turnover Rate — 2025</p>
       <div class="time-breakdown">
-        <div class="tb-card"><div class="tb-val" style="color:#2e86de">10.1%</div><div class="tb-lbl">Q2 2025</div><div class="tb-chg down">▼ vs Q1 10.8%</div></div>
-        <div class="tb-card"><div class="tb-val" style="color:#f39c12">9.5%</div><div class="tb-lbl">Q3 2025</div><div class="tb-chg up">▲ improved</div></div>
-        <div class="tb-card"><div class="tb-val" style="color:#9b59b6">8.8%</div><div class="tb-lbl">Q4 2025</div><div class="tb-chg up">▲ improved</div></div>
-        <div class="tb-card" style="border:2px solid var(--accent);background:rgba(46,134,222,0.04)"><div class="tb-val" style="color:#1a6cb8">8.4%</div><div class="tb-lbl">Q1 2026 ◀ Now</div><div class="tb-chg up">▲ best so far</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#2e86de">10.8%</div><div class="tb-lbl">Q1 2025</div><div class="tb-chg neutral">Jan–Mar</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#f39c12">10.1%</div><div class="tb-lbl">Q2 2025</div><div class="tb-chg up">▲ -0.7%</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#9b59b6">9.5%</div><div class="tb-lbl">Q3 2025</div><div class="tb-chg up">▲ -0.6%</div></div>
+        <div class="tb-card" style="border:2px solid var(--accent);background:rgba(46,134,222,0.04)"><div class="tb-val" style="color:#1a6cb8">8.4%</div><div class="tb-lbl">Q4 2025 ◀ Best</div><div class="tb-chg up">▲ -1.1%</div></div>
       </div>
       <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Top Reasons for Leaving</p>
       <div class="prog-row"><div class="prog-label">Better Opportunity</div><div class="prog-bar"><div class="prog-fill" style="width:38%;background:var(--accent3)"></div></div><div class="prog-val">38%</div></div>
@@ -439,10 +717,10 @@
       <p style="font-size:13px;font-weight:700;margin:16px 0 10px;color:var(--primary)">High-Risk Departments</p>
       <table class="mini-table">
         <tr><th>Department</th><th>Turnover</th><th>Q-o-Q Change</th><th>Avg Tenure</th><th>Risk</th></tr>
-        <tr><td>IT & Technology</td><td>14.2%</td><td><span class="down">▼ +0.8%</span></td><td>1.8 yrs</td><td><span class="pill pill-red">High</span></td></tr>
-        <tr><td>Sales & Marketing</td><td>11.6%</td><td><span class="up">▲ -0.4%</span></td><td>2.1 yrs</td><td><span class="pill pill-red">High</span></td></tr>
-        <tr><td>R&D</td><td>9.3%</td><td><span class="up">▲ -0.2%</span></td><td>2.4 yrs</td><td><span class="pill pill-yellow">Medium</span></td></tr>
-        <tr><td>Finance</td><td>4.1%</td><td><span class="up">▲ -0.5%</span></td><td>4.2 yrs</td><td><span class="pill pill-green">Low</span></td></tr>
+        <tr><td>IT & Technology</td><td>14.2%</td><td><span class="down">▲ +0.8%</span></td><td>1.8 yrs</td><td><span class="pill pill-red">High</span></td></tr>
+        <tr><td>Sales & Marketing</td><td>11.6%</td><td><span class="up">▼ -0.4%</span></td><td>2.1 yrs</td><td><span class="pill pill-red">High</span></td></tr>
+        <tr><td>R&D</td><td>9.3%</td><td><span class="up">▼ -0.2%</span></td><td>2.4 yrs</td><td><span class="pill pill-yellow">Medium</span></td></tr>
+        <tr><td>Finance</td><td>4.1%</td><td><span class="up">▼ -0.5%</span></td><td>4.2 yrs</td><td><span class="pill pill-green">Low</span></td></tr>
       </table>
     </div>
   </div>
@@ -452,24 +730,24 @@
 <div class="modal-overlay" id="modal-recruitment">
   <div class="modal">
     <div class="modal-header">
-      <div><h2>🎯 Recruitment Details</h2><div class="subtitle">Pipeline, offer rates, and monthly hiring velocity — as of <span id="mrec-date"></span></div></div>
+      <div><h2>🎯 Recruitment Details</h2><div class="subtitle">Pipeline, offer rates, and monthly hiring velocity — FY 2025</div></div>
       <button class="modal-close" onclick="closeModal('recruitment')">✕</button>
     </div>
     <div class="modal-body">
       <div class="detail-stats">
-        <div class="detail-stat"><div class="dval">67</div><div class="dlbl">Open Positions</div></div>
+        <div class="detail-stat"><div class="dval">38</div><div class="dlbl">Open Positions</div></div>
         <div class="detail-stat"><div class="dval">342</div><div class="dlbl">Active Candidates</div></div>
         <div class="detail-stat"><div class="dval">78%</div><div class="dlbl">Offer Accept Rate</div></div>
         <div class="detail-stat"><div class="dval">24d</div><div class="dlbl">Avg Time-to-Hire</div></div>
       </div>
-      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Monthly Hires — 2026 YTD</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Monthly Hires — H2 2025</p>
       <div class="modal-timeline">
-        <div class="mt-item"><div class="mt-period">Jan</div><div class="mt-val">22</div><div class="mt-chg neutral">hired</div></div>
-        <div class="mt-item"><div class="mt-period">Feb</div><div class="mt-val">28</div><div class="mt-chg up">+27%</div></div>
-        <div class="mt-item"><div class="mt-period">Mar</div><div class="mt-val">35</div><div class="mt-chg up">+25%</div></div>
-        <div class="mt-item highlight"><div class="mt-period">Apr ◀ Now</div><div class="mt-val">47</div><div class="mt-chg up">+34%</div></div>
-        <div class="mt-item"><div class="mt-period">May</div><div class="mt-val">~42</div><div class="mt-chg neutral">forecast</div></div>
-        <div class="mt-item"><div class="mt-period">Jun</div><div class="mt-val">~38</div><div class="mt-chg neutral">forecast</div></div>
+        <div class="mt-item"><div class="mt-period">Jul 2025</div><div class="mt-val">28</div><div class="mt-chg neutral">hired</div></div>
+        <div class="mt-item"><div class="mt-period">Aug 2025</div><div class="mt-val">32</div><div class="mt-chg up">+14%</div></div>
+        <div class="mt-item"><div class="mt-period">Sep 2025</div><div class="mt-val">28</div><div class="mt-chg down">-13%</div></div>
+        <div class="mt-item"><div class="mt-period">Oct 2025</div><div class="mt-val">35</div><div class="mt-chg up">+25%</div></div>
+        <div class="mt-item"><div class="mt-period">Nov 2025</div><div class="mt-val">40</div><div class="mt-chg up">+14%</div></div>
+        <div class="mt-item highlight"><div class="mt-period">Dec 2025 ◀</div><div class="mt-val">47</div><div class="mt-chg up">+18%</div></div>
       </div>
       <table class="mini-table">
         <tr><th>Stage</th><th>Candidates</th><th>Conversion</th><th>Avg Days</th></tr>
@@ -477,9 +755,9 @@
         <tr><td>CV Screening</td><td>214</td><td>62.6%</td><td>3d</td></tr>
         <tr><td>First Interview</td><td>128</td><td>59.8%</td><td>8d</td></tr>
         <tr><td>Assessment</td><td>74</td><td>57.8%</td><td>14d</td></tr>
-        <tr><td>Final Interview</td><td>48</td><td>64.9%</td><td>20d</td></tr>
-        <tr><td>Offer Extended</td><td>38</td><td>79.2%</td><td>23d</td></tr>
-        <tr><td>Hired</td><td>30</td><td>78.9%</td><td>24d</td></tr>
+        <tr><td>Final Interview</td><td>77</td><td>64.9%</td><td>20d</td></tr>
+        <tr><td>Offer Extended</td><td>60</td><td>78.3%</td><td>23d</td></tr>
+        <tr><td>Hired</td><td>47</td><td>78.3%</td><td>24d</td></tr>
       </table>
       <p style="font-size:13px;font-weight:700;margin:16px 0 10px;color:var(--primary)">Top Recruitment Channels</p>
       <div class="prog-row"><div class="prog-label">LinkedIn</div><div class="prog-bar"><div class="prog-fill" style="width:41%;background:var(--accent)"></div></div><div class="prog-val">41%</div></div>
@@ -494,33 +772,33 @@
 <div class="modal-overlay" id="modal-timetohire">
   <div class="modal">
     <div class="modal-header">
-      <div><h2>⏱️ Time-to-Hire Details</h2><div class="subtitle">Role-level days, quarterly trend, and bottleneck analysis — as of <span id="mtth-date"></span></div></div>
+      <div><h2>⏱️ Time-to-Hire Details</h2><div class="subtitle">Role-level days, quarterly improvement, and bottleneck analysis — FY 2025</div></div>
       <button class="modal-close" onclick="closeModal('timetohire')">✕</button>
     </div>
     <div class="modal-body">
       <div class="detail-stats">
-        <div class="detail-stat"><div class="dval">24d</div><div class="dlbl">Overall Avg</div></div>
+        <div class="detail-stat"><div class="dval">24d</div><div class="dlbl">Q4 2025 Avg</div></div>
         <div class="detail-stat"><div class="dval">17d</div><div class="dlbl">Staff Level</div></div>
         <div class="detail-stat"><div class="dval">31d</div><div class="dlbl">Manager Level</div></div>
         <div class="detail-stat"><div class="dval">48d</div><div class="dlbl">Director+</div></div>
       </div>
-      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Quarterly Time-to-Hire Average (All Levels)</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Quarterly Time-to-Hire Average (All Levels) — 2025</p>
       <div class="time-breakdown">
-        <div class="tb-card"><div class="tb-val" style="color:#2e86de">29d</div><div class="tb-lbl">Q2 2025</div><div class="tb-chg neutral">baseline</div></div>
-        <div class="tb-card"><div class="tb-val" style="color:#f39c12">27d</div><div class="tb-lbl">Q3 2025</div><div class="tb-chg up">▲ -2d</div></div>
-        <div class="tb-card"><div class="tb-val" style="color:#9b59b6">26d</div><div class="tb-lbl">Q4 2025</div><div class="tb-chg up">▲ -1d</div></div>
-        <div class="tb-card" style="border:2px solid var(--accent2);background:rgba(72,199,116,0.04)"><div class="tb-val" style="color:#27ae60">24d</div><div class="tb-lbl">Q1 2026 ◀ Now</div><div class="tb-chg up">▲ -2d best</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#2e86de">29d</div><div class="tb-lbl">Q1 2025</div><div class="tb-chg neutral">Jan–Mar</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#f39c12">27d</div><div class="tb-lbl">Q2 2025</div><div class="tb-chg up">▲ -2d</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#9b59b6">26d</div><div class="tb-lbl">Q3 2025</div><div class="tb-chg up">▲ -1d</div></div>
+        <div class="tb-card" style="border:2px solid var(--accent2);background:rgba(72,199,116,0.04)"><div class="tb-val" style="color:#27ae60">24d</div><div class="tb-lbl">Q4 2025 ◀ Best</div><div class="tb-chg up">▲ -2d</div></div>
       </div>
       <table class="mini-table">
-        <tr><th>Role Level</th><th>Avg Days</th><th>Q1 2026</th><th>Target</th><th>vs Target</th></tr>
-        <tr><td>Staff / Operator</td><td>17d</td><td>17d</td><td>20d</td><td><span class="pill pill-green">-3d ✓</span></td></tr>
-        <tr><td>Senior Staff</td><td>22d</td><td>22d</td><td>25d</td><td><span class="pill pill-green">-3d ✓</span></td></tr>
-        <tr><td>Supervisor</td><td>26d</td><td>26d</td><td>28d</td><td><span class="pill pill-green">-2d ✓</span></td></tr>
-        <tr><td>Manager</td><td>31d</td><td>31d</td><td>30d</td><td><span class="pill pill-yellow">+1d</span></td></tr>
-        <tr><td>Sr. Manager</td><td>38d</td><td>38d</td><td>35d</td><td><span class="pill pill-yellow">+3d</span></td></tr>
-        <tr><td>Director / VP</td><td>48d</td><td>48d</td><td>40d</td><td><span class="pill pill-red">+8d !</span></td></tr>
+        <tr><th>Role Level</th><th>Q4 2025 Avg</th><th>Target</th><th>vs Target</th></tr>
+        <tr><td>Staff / Operator</td><td>17d</td><td>20d</td><td><span class="pill pill-green">-3d ✓</span></td></tr>
+        <tr><td>Senior Staff</td><td>22d</td><td>25d</td><td><span class="pill pill-green">-3d ✓</span></td></tr>
+        <tr><td>Supervisor</td><td>26d</td><td>28d</td><td><span class="pill pill-green">-2d ✓</span></td></tr>
+        <tr><td>Manager</td><td>31d</td><td>30d</td><td><span class="pill pill-yellow">+1d</span></td></tr>
+        <tr><td>Sr. Manager</td><td>38d</td><td>35d</td><td><span class="pill pill-yellow">+3d</span></td></tr>
+        <tr><td>Director / VP</td><td>48d</td><td>40d</td><td><span class="pill pill-red">+8d !</span></td></tr>
       </table>
-      <p style="font-size:12px;color:var(--muted);margin-top:12px;">💡 Director-level hiring exceeds target by 8 days — consider engaging executive search partners earlier.</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px;">💡 Director-level hiring exceeds target by 8 days — consider engaging executive search partners earlier in 2026 planning.</p>
     </div>
   </div>
 </div>
@@ -529,31 +807,31 @@
 <div class="modal-overlay" id="modal-performance">
   <div class="modal">
     <div class="modal-header">
-      <div><h2>⭐ Performance Details</h2><div class="subtitle">Ratings, band analysis, and retention risk — as of <span id="mperf-date"></span></div></div>
+      <div><h2>⭐ Performance Details</h2><div class="subtitle">Ratings, band analysis, and retention risk — Annual 2025</div></div>
       <button class="modal-close" onclick="closeModal('performance')">✕</button>
     </div>
     <div class="modal-body">
       <div class="detail-stats">
-        <div class="detail-stat"><div class="dval">3.72</div><div class="dlbl">Avg Score</div></div>
-        <div class="detail-stat"><div class="dval">18%</div><div class="dlbl">Outstanding</div></div>
-        <div class="detail-stat"><div class="dval">61%</div><div class="dlbl">Meets Expectations</div></div>
-        <div class="detail-stat"><div class="dval">8%</div><div class="dlbl">Below Expectations</div></div>
+        <div class="detail-stat"><div class="dval">3.07</div><div class="dlbl">Avg Score (2025)</div></div>
+        <div class="detail-stat"><div class="dval">18%</div><div class="dlbl">Exceeds Expectations</div></div>
+        <div class="detail-stat"><div class="dval">58%</div><div class="dlbl">Meets Expectations</div></div>
+        <div class="detail-stat"><div class="dval">5%</div><div class="dlbl">Below Expectations</div></div>
       </div>
-      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Review Cycle Timeline 2026</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Annual Review Cycle — 2025</p>
       <div class="modal-timeline">
-        <div class="mt-item"><div class="mt-period">Jan</div><div class="mt-val">Mid-Year Set</div><div class="mt-chg neutral">Goal setting</div></div>
-        <div class="mt-item highlight"><div class="mt-period">Apr ◀ Now</div><div class="mt-val">Q1 Review</div><div class="mt-chg up">In progress</div></div>
-        <div class="mt-item"><div class="mt-period">Jul</div><div class="mt-val">Mid-Year</div><div class="mt-chg neutral">Upcoming</div></div>
-        <div class="mt-item"><div class="mt-period">Oct</div><div class="mt-val">Pre-Annual</div><div class="mt-chg neutral">Planned</div></div>
-        <div class="mt-item"><div class="mt-period">Dec</div><div class="mt-val">Annual Review</div><div class="mt-chg neutral">Planned</div></div>
+        <div class="mt-item"><div class="mt-period">Jan 2025</div><div class="mt-val">Goal Setting</div><div class="mt-chg neutral">Completed</div></div>
+        <div class="mt-item"><div class="mt-period">Apr 2025</div><div class="mt-val">Q1 Review</div><div class="mt-chg neutral">Completed</div></div>
+        <div class="mt-item"><div class="mt-period">Jul 2025</div><div class="mt-val">Mid-Year</div><div class="mt-chg neutral">Completed</div></div>
+        <div class="mt-item"><div class="mt-period">Oct 2025</div><div class="mt-val">Pre-Annual</div><div class="mt-chg neutral">Completed</div></div>
+        <div class="mt-item highlight"><div class="mt-period">Dec 2025 ◀</div><div class="mt-val">Annual Review</div><div class="mt-chg up">Finalised</div></div>
       </div>
       <table class="mini-table">
         <tr><th>Rating Band</th><th>Employees</th><th>%</th><th>Action</th></tr>
-        <tr><td>⭐⭐⭐⭐⭐ Outstanding</td><td>78</td><td>6%</td><td><span class="pill pill-blue">Retention Plan</span></td></tr>
-        <tr><td>⭐⭐⭐⭐ Exceeds</td><td>234</td><td>18%</td><td><span class="pill pill-green">Development</span></td></tr>
-        <tr><td>⭐⭐⭐ Meets</td><td>763</td><td>61%</td><td><span class="pill pill-green">On Track</span></td></tr>
-        <tr><td>⭐⭐ Developing</td><td>174</td><td>14%</td><td><span class="pill pill-yellow">PIP Review</span></td></tr>
-        <tr><td>⭐ Below</td><td>99</td><td>8%</td><td><span class="pill pill-red">PIP Active</span></td></tr>
+        <tr><td>⭐⭐⭐⭐⭐ Outstanding</td><td>75</td><td>6%</td><td><span class="pill pill-blue">Retention Plan</span></td></tr>
+        <tr><td>⭐⭐⭐⭐ Exceeds</td><td>225</td><td>18%</td><td><span class="pill pill-green">Development</span></td></tr>
+        <tr><td>⭐⭐⭐ Meets</td><td>724</td><td>58%</td><td><span class="pill pill-green">On Track</span></td></tr>
+        <tr><td>⭐⭐ Developing</td><td>162</td><td>13%</td><td><span class="pill pill-yellow">PIP Review</span></td></tr>
+        <tr><td>⭐ Below</td><td>62</td><td>5%</td><td><span class="pill pill-red">PIP Active</span></td></tr>
       </table>
       <p style="font-size:13px;font-weight:700;margin:14px 0 8px;color:var(--primary)">High Performer Retention Risk</p>
       <div class="kpi-status"><div class="indicator ind-red"></div><span>IT & Technology — 6 outstanding performers flagged as flight risk</span></div>
@@ -567,7 +845,7 @@
 <div class="modal-overlay" id="modal-training">
   <div class="modal">
     <div class="modal-header">
-      <div><h2>📚 Training & Development Details</h2><div class="subtitle">Completion rates, hours, and YTD progress — as of <span id="mtrn-date"></span></div></div>
+      <div><h2>📚 Training & Development Details</h2><div class="subtitle">Completion rates, hours, and quarterly progress — FY 2025</div></div>
       <button class="modal-close" onclick="closeModal('training')">✕</button>
     </div>
     <div class="modal-body">
@@ -577,12 +855,12 @@
         <div class="detail-stat"><div class="dval">94%</div><div class="dlbl">Mandatory Compliance</div></div>
         <div class="detail-stat"><div class="dval">62%</div><div class="dlbl">Elective Participation</div></div>
       </div>
-      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Quarterly Completion Rate</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Quarterly Completion Rate — 2025</p>
       <div class="time-breakdown">
-        <div class="tb-card"><div class="tb-val" style="color:#2e86de">62%</div><div class="tb-lbl">Q2 2025</div><div class="tb-chg neutral">baseline</div></div>
-        <div class="tb-card"><div class="tb-val" style="color:#f39c12">68%</div><div class="tb-lbl">Q3 2025</div><div class="tb-chg up">+6%</div></div>
-        <div class="tb-card"><div class="tb-val" style="color:#9b59b6">73%</div><div class="tb-lbl">Q4 2025</div><div class="tb-chg up">+5%</div></div>
-        <div class="tb-card" style="border:2px solid var(--accent4);background:rgba(243,156,18,0.04)"><div class="tb-val" style="color:#d68910">78%</div><div class="tb-lbl">Q1 2026 ◀ Now</div><div class="tb-chg up">+5% best</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#2e86de">62%</div><div class="tb-lbl">Q1 2025</div><div class="tb-chg neutral">Jan–Mar</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#f39c12">68%</div><div class="tb-lbl">Q2 2025</div><div class="tb-chg up">+6%</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#9b59b6">73%</div><div class="tb-lbl">Q3 2025</div><div class="tb-chg up">+5%</div></div>
+        <div class="tb-card" style="border:2px solid var(--accent4);background:rgba(243,156,18,0.04)"><div class="tb-val" style="color:#d68910">78%</div><div class="tb-lbl">Q4 2025 ◀ Best</div><div class="tb-chg up">+5%</div></div>
       </div>
       <table class="mini-table">
         <tr><th>Department</th><th>Mandatory</th><th>Elective</th><th>Overall</th><th>Status</th></tr>
@@ -602,33 +880,33 @@
 <div class="modal-overlay" id="modal-attendance">
   <div class="modal">
     <div class="modal-header">
-      <div><h2>📅 Attendance & Absenteeism Details</h2><div class="subtitle">Weekly patterns, overtime, and department data — as of <span id="matt-date"></span></div></div>
+      <div><h2>📅 Attendance & Absenteeism Details</h2><div class="subtitle">Weekly patterns, overtime, and department data — FY 2025</div></div>
       <button class="modal-close" onclick="closeModal('attendance')">✕</button>
     </div>
     <div class="modal-body">
       <div class="detail-stats">
-        <div class="detail-stat"><div class="dval">3.2%</div><div class="dlbl">Absenteeism Rate</div></div>
-        <div class="detail-stat"><div class="dval">96.8%</div><div class="dlbl">Attendance Rate</div></div>
+        <div class="detail-stat"><div class="dval">3.2%</div><div class="dlbl">Absenteeism Rate (Dec)</div></div>
+        <div class="detail-stat"><div class="dval">96.8%</div><div class="dlbl">Attendance Rate (Dec)</div></div>
         <div class="detail-stat"><div class="dval">4.1h</div><div class="dlbl">Avg OT/Week</div></div>
-        <div class="detail-stat"><div class="dval">12</div><div class="dlbl">Late Arrivals (Apr)</div></div>
+        <div class="detail-stat"><div class="dval">12</div><div class="dlbl">Late Arrivals (Dec)</div></div>
       </div>
-      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Week-by-Week Attendance (April 2026)</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Week-by-Week Attendance (December 2025)</p>
       <div class="modal-timeline">
-        <div class="mt-item"><div class="mt-period">Week 1 (Apr 1–5)</div><div class="mt-val">97.4%</div><div class="mt-chg up">▲ good</div></div>
-        <div class="mt-item"><div class="mt-period">Week 2 (Apr 7–11)</div><div class="mt-val">96.9%</div><div class="mt-chg neutral">stable</div></div>
-        <div class="mt-item highlight"><div class="mt-period">Week 3 (Apr 14–18) ◀</div><div class="mt-val">96.1%</div><div class="mt-chg down">▼ dip</div></div>
-        <div class="mt-item"><div class="mt-period">Week 4 (Apr 21–25)</div><div class="mt-val">—</div><div class="mt-chg neutral">upcoming</div></div>
+        <div class="mt-item"><div class="mt-period">Wk1 (Dec 1–5)</div><div class="mt-val">97.4%</div><div class="mt-chg up">▲ good</div></div>
+        <div class="mt-item"><div class="mt-period">Wk2 (Dec 8–12)</div><div class="mt-val">96.9%</div><div class="mt-chg neutral">stable</div></div>
+        <div class="mt-item highlight"><div class="mt-period">Wk3 (Dec 15–19) ◀</div><div class="mt-val">96.1%</div><div class="mt-chg down">▼ slight dip</div></div>
+        <div class="mt-item"><div class="mt-period">Wk4 (Dec 22–25)</div><div class="mt-val">94.2%</div><div class="mt-chg down">▼ holidays</div></div>
       </div>
       <table class="mini-table">
-        <tr><th>Department</th><th>Attendance</th><th>Absent Avg/mo</th><th>Overtime Avg</th><th>Flag</th></tr>
-        <tr><td>Operations</td><td>97.8%</td><td>1.2d</td><td>5.2h/wk</td><td><span class="pill pill-green">Normal</span></td></tr>
-        <tr><td>Finance</td><td>98.1%</td><td>0.9d</td><td>3.8h/wk</td><td><span class="pill pill-green">Normal</span></td></tr>
-        <tr><td>IT & Technology</td><td>95.3%</td><td>2.3d</td><td>7.6h/wk</td><td><span class="pill pill-yellow">High OT</span></td></tr>
-        <tr><td>Sales & Marketing</td><td>94.8%</td><td>2.6d</td><td>4.1h/wk</td><td><span class="pill pill-yellow">Absent Risk</span></td></tr>
-        <tr><td>Supply Chain</td><td>96.2%</td><td>1.9d</td><td>6.3h/wk</td><td><span class="pill pill-green">Normal</span></td></tr>
-        <tr><td>R&D</td><td>93.4%</td><td>3.3d</td><td>8.9h/wk</td><td><span class="pill pill-red">High OT+Absent</span></td></tr>
+        <tr><th>Department</th><th>Attendance</th><th>Absent Avg/mo</th><th>OT Avg/wk</th><th>Flag</th></tr>
+        <tr><td>Operations</td><td>97.8%</td><td>1.2d</td><td>5.2h</td><td><span class="pill pill-green">Normal</span></td></tr>
+        <tr><td>Finance</td><td>98.1%</td><td>0.9d</td><td>3.8h</td><td><span class="pill pill-green">Normal</span></td></tr>
+        <tr><td>IT & Technology</td><td>95.3%</td><td>2.3d</td><td>7.6h</td><td><span class="pill pill-yellow">High OT</span></td></tr>
+        <tr><td>Sales & Marketing</td><td>94.8%</td><td>2.6d</td><td>4.1h</td><td><span class="pill pill-yellow">Absent Risk</span></td></tr>
+        <tr><td>Supply Chain</td><td>96.2%</td><td>1.9d</td><td>6.3h</td><td><span class="pill pill-green">Normal</span></td></tr>
+        <tr><td>R&D</td><td>93.4%</td><td>3.3d</td><td>8.9h</td><td><span class="pill pill-red">High OT+Absent</span></td></tr>
       </table>
-      <p style="font-size:12px;color:var(--muted);margin-top:12px;">⚠️ R&D shows both high overtime and absenteeism — burnout signal. Workload review recommended.</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px;">⚠️ R&D shows both high overtime and absenteeism — burnout signal. Workload review recommended for 2025 planning.</p>
     </div>
   </div>
 </div>
@@ -637,30 +915,30 @@
 <div class="modal-overlay" id="modal-leave">
   <div class="modal">
     <div class="modal-header">
-      <div><h2>🌴 Leave Details</h2><div class="subtitle">Leave balances, patterns, and compliance — as of <span id="mlv-date"></span></div></div>
+      <div><h2>🌴 Leave Details</h2><div class="subtitle">Leave balances, patterns, and compliance — FY 2025</div></div>
       <button class="modal-close" onclick="closeModal('leave')">✕</button>
     </div>
     <div class="modal-body">
       <div class="detail-stats">
-        <div class="detail-stat"><div class="dval">8.4d</div><div class="dlbl">Avg Remaining</div></div>
+        <div class="detail-stat"><div class="dval">8.4d</div><div class="dlbl">Avg Remaining (Dec)</div></div>
         <div class="detail-stat"><div class="dval">14d</div><div class="dlbl">Annual Entitlement</div></div>
-        <div class="detail-stat"><div class="dval">312</div><div class="dlbl">Leave Requests (Apr)</div></div>
+        <div class="detail-stat"><div class="dval">312</div><div class="dlbl">Leave Requests (Dec)</div></div>
         <div class="detail-stat"><div class="dval">98%</div><div class="dlbl">Approval Rate</div></div>
       </div>
-      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Monthly Leave Requests (2026)</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Monthly Leave Requests — H2 2025</p>
       <div class="modal-timeline">
-        <div class="mt-item"><div class="mt-period">Jan</div><div class="mt-val">248</div><div class="mt-chg neutral">requests</div></div>
-        <div class="mt-item"><div class="mt-period">Feb</div><div class="mt-val">271</div><div class="mt-chg up">+9%</div></div>
-        <div class="mt-item"><div class="mt-period">Mar</div><div class="mt-val">295</div><div class="mt-chg up">+9%</div></div>
-        <div class="mt-item highlight"><div class="mt-period">Apr ◀ Now</div><div class="mt-val">312</div><div class="mt-chg up">+6%</div></div>
-        <div class="mt-item"><div class="mt-period">May</div><div class="mt-val">~340</div><div class="mt-chg neutral">forecast</div></div>
+        <div class="mt-item"><div class="mt-period">Aug 2025</div><div class="mt-val">248</div><div class="mt-chg neutral">requests</div></div>
+        <div class="mt-item"><div class="mt-period">Sep 2025</div><div class="mt-val">271</div><div class="mt-chg up">+9%</div></div>
+        <div class="mt-item"><div class="mt-period">Oct 2025</div><div class="mt-val">295</div><div class="mt-chg up">+9%</div></div>
+        <div class="mt-item"><div class="mt-period">Nov 2025</div><div class="mt-val">295</div><div class="mt-chg neutral">stable</div></div>
+        <div class="mt-item highlight"><div class="mt-period">Dec 2025 ◀</div><div class="mt-val">312</div><div class="mt-chg up">+6%</div></div>
       </div>
       <div class="prog-row"><div class="prog-label">Annual Leave</div><div class="prog-bar"><div class="prog-fill" style="width:48%;background:var(--accent)"></div></div><div class="prog-val">48%</div></div>
       <div class="prog-row"><div class="prog-label">Sick Leave</div><div class="prog-bar"><div class="prog-fill" style="width:24%;background:var(--accent3)"></div></div><div class="prog-val">24%</div></div>
       <div class="prog-row"><div class="prog-label">Personal Leave</div><div class="prog-bar"><div class="prog-fill" style="width:14%;background:var(--accent4)"></div></div><div class="prog-val">14%</div></div>
       <div class="prog-row"><div class="prog-label">Parental Leave</div><div class="prog-bar"><div class="prog-fill" style="width:9%;background:var(--accent5)"></div></div><div class="prog-val">9%</div></div>
       <div class="prog-row"><div class="prog-label">Other</div><div class="prog-bar"><div class="prog-fill" style="width:5%;background:var(--muted)"></div></div><div class="prog-val">5%</div></div>
-      <p style="font-size:12px;color:var(--muted);margin-top:10px;">📌 23 employees have >10 leave days remaining. Encourage utilization before year-end.</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px;">📌 23 employees reached year-end with &gt;10 leave days unused. Consider year-end leave policy review.</p>
     </div>
   </div>
 </div>
@@ -669,22 +947,22 @@
 <div class="modal-overlay" id="modal-digital">
   <div class="modal">
     <div class="modal-header">
-      <div><h2>💻 Digital Readiness Details</h2><div class="subtitle">Scores by department, skill gap, and monthly progress — as of <span id="mdg-date"></span></div></div>
+      <div><h2>💻 Digital Readiness Details</h2><div class="subtitle">Scores by department, skill gap, and quarterly progress — FY 2025</div></div>
       <button class="modal-close" onclick="closeModal('digital')">✕</button>
     </div>
     <div class="modal-body">
       <div class="detail-stats">
-        <div class="detail-stat"><div class="dval">71%</div><div class="dlbl">Overall Readiness</div></div>
+        <div class="detail-stat"><div class="dval">71%</div><div class="dlbl">Overall Readiness (Dec)</div></div>
         <div class="detail-stat"><div class="dval">88%</div><div class="dlbl">Basic Digital Skills</div></div>
         <div class="detail-stat"><div class="dval">54%</div><div class="dlbl">Advanced Skills</div></div>
         <div class="detail-stat"><div class="dval">+8%</div><div class="dlbl">YTD Improvement</div></div>
       </div>
-      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Monthly Progress (2026)</p>
+      <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary)">Quarterly Progress — 2025</p>
       <div class="time-breakdown">
-        <div class="tb-card"><div class="tb-val" style="color:#2e86de">55%</div><div class="tb-lbl">Jan 2026</div><div class="tb-chg neutral">baseline</div></div>
-        <div class="tb-card"><div class="tb-val" style="color:#9b59b6">57%</div><div class="tb-lbl">Feb 2026</div><div class="tb-chg up">+2%</div></div>
-        <div class="tb-card"><div class="tb-val" style="color:#f39c12">60%</div><div class="tb-lbl">Mar 2026</div><div class="tb-chg up">+3%</div></div>
-        <div class="tb-card" style="border:2px solid var(--accent5);background:rgba(155,89,182,0.04)"><div class="tb-val" style="color:#7d3c98">63%</div><div class="tb-lbl">Apr 2026 ◀ Now</div><div class="tb-chg up">+3%</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#2e86de">64%</div><div class="tb-lbl">Q1 2025</div><div class="tb-chg neutral">Jan–Mar</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#9b59b6">66%</div><div class="tb-lbl">Q2 2025</div><div class="tb-chg up">+2%</div></div>
+        <div class="tb-card"><div class="tb-val" style="color:#f39c12">69%</div><div class="tb-lbl">Q3 2025</div><div class="tb-chg up">+3%</div></div>
+        <div class="tb-card" style="border:2px solid var(--accent5);background:rgba(155,89,182,0.04)"><div class="tb-val" style="color:#7d3c98">71%</div><div class="tb-lbl">Q4 2025 ◀ Best</div><div class="tb-chg up">+2%</div></div>
       </div>
       <div class="prog-row"><div class="prog-label">IT & Technology</div><div class="prog-bar"><div class="prog-fill" style="width:94%;background:var(--accent5)"></div></div><div class="prog-val">94%</div></div>
       <div class="prog-row"><div class="prog-label">Finance</div><div class="prog-bar"><div class="prog-fill" style="width:80%;background:var(--accent5)"></div></div><div class="prog-val">80%</div></div>
@@ -719,50 +997,31 @@ function tick(){
 }
 tick(); setInterval(tick,1000);
 
-// ─── REFRESH TIME ───────────────────────────────────────────────────────────────
-function stampNow(){
-  const now = new Date();
-  const t = now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  document.getElementById('refreshTime').textContent = t;
-  // card stamps
-  const cards = ['cs-1','cs-2','cs-3','cs-4','cs-5','cs-6','cs-7','cs-8','cs-9','cs-10'];
-  cards.forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent='Updated '+t; });
-  // KPI stamps
-  const kstamps = ['ks-headcount','ks-turnover','ks-tth','ks-train','ks-digital'];
-  kstamps.forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent='As of '+t; });
-  // modal dates
-  const mids=['mhd-date','mtu-date','mrec-date','mtth-date','mperf-date','mtrn-date','matt-date','mlv-date','mdg-date'];
-  const dateStr = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-  mids.forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=dateStr+' at '+t; });
-}
-stampNow(); setInterval(stampNow,60000);
-
 // ─── TIMELINE RIBBON ────────────────────────────────────────────────────────────
 const ribbonData = {
   month: [
-    {period:'Week 1',val:'1,214',chg:'+8','class':'neutral'},
-    {period:'Week 2',val:'1,226',chg:'+12','class':'up'},
-    {period:'Week 3',val:'1,238',chg:'+12','class':'up'},
-    {period:'Week 4 (now)',val:'1,248',chg:'+10','class':'up'},
+    {period:'Wk1 (Dec 1–5)',val:'1,226',chg:'+7 from Nov','class':'up'},
+    {period:'Wk2 (Dec 8–12)',val:'1,234',chg:'+8','class':'up'},
+    {period:'Wk3 (Dec 15–19) ◀',val:'1,241',chg:'+7','class':'up'},
+    {period:'Wk4 (Dec 22–25)',val:'1,248',chg:'+7','class':'up'},
   ],
   quarter:[
-    {period:'Jan 2026',val:'1,189',chg:'baseline','class':'neutral'},
-    {period:'Feb 2026',val:'1,201',chg:'+12','class':'up'},
-    {period:'Mar 2026',val:'1,219',chg:'+18','class':'up'},
-    {period:'Apr 2026 ◀',val:'1,248',chg:'+29','class':'up'},
+    {period:'Oct 2025',val:'1,199',chg:'+16 from Sep','class':'up'},
+    {period:'Nov 2025',val:'1,219',chg:'+20','class':'up'},
+    {period:'Dec 2025 ◀',val:'1,248',chg:'+29','class':'up'},
   ],
   year:[
-    {period:'Q2 2025',val:'1,130',chg:'baseline','class':'neutral'},
-    {period:'Q3 2025',val:'1,158',chg:'+28','class':'up'},
-    {period:'Q4 2025',val:'1,175',chg:'+17','class':'up'},
-    {period:'Q1 2026 ◀',val:'1,248',chg:'+73','class':'up'},
+    {period:'Q1 2025',val:'1,130',chg:'Year start','class':'neutral'},
+    {period:'Q2 2025',val:'1,158',chg:'+28','class':'up'},
+    {period:'Q3 2025',val:'1,175',chg:'+17','class':'up'},
+    {period:'Q4 2025 ◀',val:'1,248',chg:'+73','class':'up'},
   ],
   week:[
-    {period:'Mon Apr 14',val:'96.2%',chg:'attendance','class':'up'},
-    {period:'Tue Apr 15',val:'97.1%',chg:'attendance','class':'up'},
-    {period:'Wed Apr 16 ◀',val:'96.8%',chg:'today','class':'neutral'},
-    {period:'Thu Apr 17',val:'—',chg:'upcoming','class':'neutral'},
-    {period:'Fri Apr 18',val:'—',chg:'upcoming','class':'neutral'},
+    {period:'Mon Dec 15',val:'96.1%',chg:'attendance','class':'up'},
+    {period:'Tue Dec 16',val:'96.8%',chg:'attendance','class':'up'},
+    {period:'Wed Dec 17 ◀',val:'97.2%',chg:'today (est.)','class':'up'},
+    {period:'Thu Dec 18',val:'—',chg:'upcoming','class':'neutral'},
+    {period:'Fri Dec 19',val:'—',chg:'upcoming','class':'neutral'},
   ]
 };
 function buildRibbon(period){
@@ -771,7 +1030,7 @@ function buildRibbon(period){
   ribbon.innerHTML='';
   data.forEach((d,i)=>{
     const item = document.createElement('div');
-    item.className='tl-item'+(d.period.includes('◀')||d.period.includes('now')||d.period.includes('today')?' current':'');
+    item.className='tl-item'+(d.period.includes('◀')||d.period.includes('today')?' current':'');
     item.innerHTML=`<div class="tl-period">${d.period}</div><div class="tl-val">${d.val}</div><div class="tl-chg ${d.class}">${d.chg}</div>`;
     ribbon.appendChild(item);
     if(i<data.length-1){ const sep=document.createElement('span'); sep.className='tl-sep'; sep.textContent='›'; ribbon.appendChild(sep); }
@@ -780,29 +1039,27 @@ function buildRibbon(period){
 buildRibbon('month');
 
 // ─── PERIOD FILTER ──────────────────────────────────────────────────────────────
-let currentPeriod='month';
 function setPeriod(p,btn){
-  currentPeriod=p;
   document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   buildRibbon(p);
-  const lbl={week:'This Week',month:'Apr 2026',quarter:'Q1 2026',year:'FY 2026'};
+  const lbl={week:'Dec Wk3',month:'Dec 2025',quarter:'Q4 2025',year:'FY 2025'};
   ['sp-headcount','sp-recruit','sp-perf','sp-attend','sp-digital'].forEach(id=>{
-    const el=document.getElementById(id); if(el) el.textContent=lbl[p]||'Apr 2026';
+    const el=document.getElementById(id); if(el) el.textContent=lbl[p]||'Dec 2025';
   });
-  stampNow();
 }
-function setYear(y){ stampNow(); }
+function setYear(y){}
 
-// ─── WEEKLY HEATMAP ─────────────────────────────────────────────────────────────
+// ─── WEEKLY HEATMAP (December 2025) ─────────────────────────────────────────────
 (function buildHeatmap(){
   const days=['Mon','Tue','Wed','Thu','Fri'];
-  const weeks=['Wk1','Wk2','Wk3','Wk4'];
+  const weeks=['Wk1\nDec1–5','Wk2\nDec8–12','Wk3\nDec15–19','Wk4\nDec22–25'];
+  const wkLabels=['Wk1','Wk2','Wk3','Wk4'];
   const vals=[
-    [97.2,97.8,96.9,97.4,98.1],
-    [96.8,97.1,95.9,96.4,97.6],
-    [95.8,96.2,null,null,null],
-    [null,null,null,null,null]
+    [97.2,97.8,96.9,97.4,98.1],   // Wk1: Mon-Fri Dec 1-5
+    [96.8,97.1,95.9,96.4,97.6],   // Wk2: Mon-Fri Dec 8-12
+    [96.1,96.8,97.2,null,null],   // Wk3: Dec 15-17 actual, Thu-Fri upcoming
+    [null,null,null,null,null]    // Wk4: upcoming
   ];
   function col(v){
     if(v===null) return '#f0f4f8';
@@ -816,12 +1073,12 @@ function setYear(y){ stampNow(); }
   if(!grid)return;
   let html='<div class="heatmap">';
   html+='<div class="hm-head"></div>';
-  weeks.forEach(w=>html+=`<div class="hm-head">${w}</div>`);
+  wkLabels.forEach(w=>html+=`<div class="hm-head">${w}</div>`);
   days.forEach((day,di)=>{
     html+=`<div class="hm-label">${day}</div>`;
-    weeks.forEach((wk,wi)=>{
-      const v=vals[wi]?vals[wi][di]:null;
-      html+=`<div class="hm-cell" style="background:${col(v)};color:${tc(v)}" title="${day} ${wk}: ${v!==null?v+'%':'—'}">${v!==null?v+'%':'—'}</div>`;
+    vals.forEach((wkArr,wi)=>{
+      const v=wkArr?wkArr[di]:null;
+      html+=`<div class="hm-cell" style="background:${col(v)};color:${tc(v)}" title="${day} ${wkLabels[wi]}: ${v!==null?v+'%':'—'}">${v!==null?v+'%':'—'}</div>`;
     });
   });
   html+='</div>';
@@ -846,12 +1103,14 @@ Chart.defaults.font.family="'Segoe UI',Arial,sans-serif";
 Chart.defaults.font.size=11;
 Chart.defaults.color='#718096';
 
-// 1. Headcount
+const months2025 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// 1. Headcount by Department
 new Chart(document.getElementById('headcountChart'),{
   type:'bar',
   data:{
     labels:['Operations','Sales & Mktg','IT & Tech','Supply Chain','R&D','Finance','HR & Admin'],
-    datasets:[{label:'Headcount',data:[312,245,198,156,116,134,87],
+    datasets:[{label:'Headcount (Dec 2025)',data:[312,245,198,156,116,134,87],
       backgroundColor:['#2e86de','#48c774','#ff6b6b','#f39c12','#9b59b6','#1abc9c','#e67e22'],
       borderRadius:6,borderSkipped:false}]
   },
@@ -859,15 +1118,15 @@ new Chart(document.getElementById('headcountChart'),{
     scales:{x:{grid:{color:'#f0f4f8'},border:{display:false}},y:{grid:{display:false},border:{display:false}}}}
 });
 
-// 2. Turnover Trend with Q annotations
+// 2. Turnover Trend FY 2025 vs FY 2024
 new Chart(document.getElementById('turnoverChart'),{
   type:'line',
   data:{
-    labels:['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr'],
+    labels: months2025,
     datasets:[
-      {label:'2025–26 Turnover %',data:[10.1,9.8,9.4,9.6,9.2,8.9,9.0,8.7,8.6,8.5,8.6,8.4],
+      {label:'FY 2025',data:[10.8,10.5,10.2,10.1,9.8,9.5,9.3,9.4,9.5,9.0,8.7,8.4],
         borderColor:'#ff6b6b',backgroundColor:'rgba(255,107,107,0.1)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#ff6b6b'},
-      {label:'2024–25 (Prior Year)',data:[11.2,10.8,10.5,10.9,10.4,10.1,10.3,9.9,9.8,9.7,9.8,9.6],
+      {label:'FY 2024',data:[11.6,11.3,11.0,10.9,10.6,10.3,10.1,10.2,10.3,9.9,9.6,9.4],
         borderColor:'#bdc3c7',backgroundColor:'transparent',borderDash:[4,3],tension:0.4,pointRadius:0}
     ]
   },
@@ -876,12 +1135,12 @@ new Chart(document.getElementById('turnoverChart'),{
       x:{grid:{display:false},border:{display:false}}}}
 });
 
-// 3. Recruitment Pipeline
+// 3. Recruitment Pipeline Dec 2025
 new Chart(document.getElementById('pipelineChart'),{
   type:'bar',
   data:{
     labels:['Applications','CV Screen','Interview 1','Assessment','Final Int.','Offer','Hired'],
-    datasets:[{label:'This Month',data:[342,214,128,74,48,38,30],
+    datasets:[{label:'Dec 2025',data:[342,214,128,74,77,60,47],
       backgroundColor:['#2e86de','#3498db','#5dade2','#7fb3d3','#48c774','#2ecc71','#27ae60'],
       borderRadius:6,borderSkipped:false}]
   },
@@ -889,13 +1148,13 @@ new Chart(document.getElementById('pipelineChart'),{
     scales:{y:{grid:{color:'#f0f4f8'},border:{display:false}},x:{grid:{display:false},border:{display:false}}}}
 });
 
-// 4. Time-to-Hire Monthly Trend
+// 4. Time-to-Hire Monthly FY 2025
 new Chart(document.getElementById('tthChart'),{
   type:'line',
   data:{
-    labels:['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr'],
+    labels: months2025,
     datasets:[
-      {label:'Avg Days to Hire',data:[29,28,28,27,27,26,27,26,25,25,24,24],
+      {label:'Avg Days to Hire',data:[29,28,27,27,26,26,26,25,25,25,24,24],
         borderColor:'#f39c12',backgroundColor:'rgba(243,156,18,0.1)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#f39c12'},
       {label:'Target (25d)',data:Array(12).fill(25),
         borderColor:'#48c774',borderDash:[5,4],pointRadius:0,borderWidth:1.5}
@@ -906,12 +1165,12 @@ new Chart(document.getElementById('tthChart'),{
       x:{grid:{display:false},border:{display:false}}}}
 });
 
-// 5. Performance
+// 5. Performance Distribution
 new Chart(document.getElementById('perfChart'),{
   type:'doughnut',
   data:{
-    labels:['Outstanding (5)','Exceeds (4)','Meets (3)','Developing (2)','Below (1)'],
-    datasets:[{data:[6,18,61,14,8],
+    labels:['Outstanding (6%)','Exceeds (18%)','Meets (58%)','Developing (13%)','Below (5%)'],
+    datasets:[{data:[6,18,58,13,5],
       backgroundColor:['#27ae60','#48c774','#2e86de','#f39c12','#ff6b6b'],
       borderWidth:2,borderColor:'#fff'}]
   },
@@ -919,7 +1178,7 @@ new Chart(document.getElementById('perfChart'),{
     plugins:{legend:{position:'right',labels:{boxWidth:10,padding:10}}}}
 });
 
-// 6. Training
+// 6. Training Completion
 new Chart(document.getElementById('trainingChart'),{
   type:'bar',
   data:{
@@ -934,15 +1193,15 @@ new Chart(document.getElementById('trainingChart'),{
       x:{grid:{display:false},border:{display:false},ticks:{maxRotation:30}}}}
 });
 
-// 7. Absenteeism with prior year + target
+// 7. Absenteeism FY 2025 vs FY 2024 + target
 new Chart(document.getElementById('absentChart'),{
   type:'line',
   data:{
-    labels:['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr'],
+    labels: months2025,
     datasets:[
-      {label:'2025–26',data:[3.8,4.2,4.6,4.1,3.9,3.6,3.4,3.8,3.5,3.3,3.4,3.2],
+      {label:'FY 2025',data:[3.8,4.0,3.9,4.2,4.6,4.1,3.9,3.6,3.4,3.8,3.5,3.2],
         borderColor:'#ff6b6b',backgroundColor:'rgba(255,107,107,0.08)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#ff6b6b'},
-      {label:'2024–25',data:[4.3,4.8,5.1,4.6,4.4,4.2,4.0,4.3,4.1,3.9,4.0,3.8],
+      {label:'FY 2024',data:[4.3,4.5,4.4,4.7,5.1,4.6,4.4,4.1,3.9,4.3,4.0,3.8],
         borderColor:'#bdc3c7',backgroundColor:'transparent',borderDash:[4,3],tension:0.4,pointRadius:0},
       {label:'Target (3.0%)',data:Array(12).fill(3.0),
         borderColor:'#48c774',borderDash:[6,4],pointRadius:0,borderWidth:1.5}
@@ -953,15 +1212,15 @@ new Chart(document.getElementById('absentChart'),{
       x:{grid:{display:false},border:{display:false}}}}
 });
 
-// 9. Digital Radar
+// 9. Digital Radar — Dec 2025 vs Jan 2025
 new Chart(document.getElementById('digitalChart'),{
   type:'radar',
   data:{
     labels:['IT & Tech','Finance','HR & Admin','Sales & Mktg','R&D','Operations','Supply Chain'],
     datasets:[
-      {label:'Apr 2026',data:[94,80,76,72,68,61,52],
+      {label:'Dec 2025',data:[94,80,76,72,68,61,52],
         backgroundColor:'rgba(155,89,182,0.15)',borderColor:'#9b59b6',pointBackgroundColor:'#9b59b6',pointRadius:5,borderWidth:2},
-      {label:'Jan 2026',data:[88,73,69,65,61,55,46],
+      {label:'Jan 2025',data:[88,73,69,65,61,55,46],
         backgroundColor:'transparent',borderColor:'rgba(46,134,222,0.4)',borderDash:[4,3],pointRadius:0,borderWidth:1.5},
       {label:'Target (80%)',data:[80,80,80,80,80,80,80],
         backgroundColor:'transparent',borderColor:'rgba(72,199,116,0.5)',borderDash:[6,4],pointRadius:0,borderWidth:1.5}
@@ -972,22 +1231,63 @@ new Chart(document.getElementById('digitalChart'),{
     scales:{r:{min:0,max:100,ticks:{stepSize:20,callback:v=>v+'%'},grid:{color:'#e2e8f0'},angleLines:{color:'#e2e8f0'}}}}
 });
 
-// 10. Digital Trend with forecast
+// DEPARTMENT HEALTH MATRIX
+// Score each dept 0-100 on: Attendance (100-absent*10), Training, inverted Turnover, Digital Readiness
+const depts = ['Operations','Finance','HR & Admin','IT & Tech','Sales & Mktg','Supply Chain','R&D'];
+const attendanceScore = [97.8,98.1,97.5,95.3,94.8,96.2,93.4]; // attendance rate %
+const trainingScore   = [87,84,85,76,70,66,60];
+const turnoverScore   = [100-6.8,100-4.1,100-3.8,100-14.2,100-11.6,100-5.2,100-9.3]; // inverted
+const digitalScore    = [61,80,76,94,72,52,68];
+// Composite (equal weight 25% each), normalise to 0-100
+const composite = depts.map((_,i)=>{
+  return Math.round((attendanceScore[i]*0.25 + trainingScore[i]*0.25 + turnoverScore[i]*0.25 + digitalScore[i]*0.25));
+});
+const bgColors = composite.map(v => v>=85?'rgba(72,199,116,0.7)':v>=75?'rgba(243,156,18,0.7)':'rgba(255,107,107,0.7)');
+const borderColors = composite.map(v => v>=85?'#27ae60':v>=75?'#d68910':'#e74c3c');
+new Chart(document.getElementById('healthChart'),{
+  type:'bar',
+  data:{
+    labels:depts,
+    datasets:[
+      {label:'Attendance Score',data:attendanceScore,backgroundColor:'rgba(46,134,222,0.55)',borderRadius:0,stack:'s'},
+      {label:'Training Score',data:trainingScore,backgroundColor:'rgba(243,156,18,0.55)',borderRadius:0,stack:'s'},
+      {label:'Retention Score',data:turnoverScore,backgroundColor:'rgba(72,199,116,0.55)',borderRadius:0,stack:'s'},
+      {label:'Digital Score',data:digitalScore,backgroundColor:'rgba(155,89,182,0.55)',borderRadius:0,stack:'s'},
+    ]
+  },
+  options:{
+    responsive:true,
+    plugins:{
+      legend:{position:'top',labels:{boxWidth:10,padding:10}},
+      tooltip:{callbacks:{
+        footer:(items)=>{
+          const i=items[0].dataIndex;
+          return `Composite Health: ${composite[i]}/100`;
+        }
+      }}
+    },
+    scales:{
+      y:{max:400,grid:{color:'#f0f4f8'},border:{display:false},
+        ticks:{callback:v=>`${Math.round(v/4)}%`}},
+      x:{grid:{display:false},border:{display:false}}
+    }
+  }
+});
+
+// 10. Digital Readiness FY 2025 full year (all 12 months actual)
 new Chart(document.getElementById('digitalTrendChart'),{
   type:'line',
   data:{
-    labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    labels: months2025,
     datasets:[
-      {label:'Actual',data:[55,57,60,63,null,null,null,null,null,null,null,null],
-        borderColor:'#9b59b6',backgroundColor:'rgba(155,89,182,0.1)',fill:true,tension:0.4,pointRadius:5,pointBackgroundColor:'#9b59b6'},
-      {label:'Forecast',data:[null,null,null,63,66,69,72,74,76,78,79,80],
-        borderColor:'rgba(155,89,182,0.4)',backgroundColor:'transparent',borderDash:[5,4],tension:0.4,pointRadius:3,pointBackgroundColor:'rgba(155,89,182,0.4)'},
+      {label:'FY 2025 Actual',data:[63,63,64,65,66,66,67,68,69,70,70,71],
+        borderColor:'#9b59b6',backgroundColor:'rgba(155,89,182,0.1)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#9b59b6'},
       {label:'Annual Target (80%)',data:Array(12).fill(80),
         borderColor:'#2e86de',borderDash:[6,4],pointRadius:0,borderWidth:1.5}
     ]
   },
   options:{responsive:true,plugins:{legend:{position:'top',labels:{boxWidth:10,padding:8}}},
-    scales:{y:{min:40,max:100,grid:{color:'#f0f4f8'},border:{display:false},ticks:{callback:v=>v+'%'}},
+    scales:{y:{min:50,max:100,grid:{color:'#f0f4f8'},border:{display:false},ticks:{callback:v=>v+'%'}},
       x:{grid:{display:false},border:{display:false}}}}
 });
 </script>
